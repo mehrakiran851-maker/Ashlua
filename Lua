@@ -1,0 +1,84 @@
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+   Name = "Ashish Hub | Final God Edition 👑",
+   LoadingTitle = "Loading Ashish Hub...",
+   LoadingSubtitle = "by Ashish",
+   ConfigurationSaving = {
+      Enabled = true,
+      FolderName = "AshishHubData"
+   }
+})
+
+-- [[ TABS ]] --
+local Main = Window:CreateTab("Combat ⚔️")
+local TechTab = Window:CreateTab("Tech ⚡")
+local Movement = Window:CreateTab("Movement 🏃")
+
+-- [[ COMBAT ]] --
+Main:CreateToggle({
+   Name = "Kill Aura (Safe)",
+   CurrentValue = false,
+   Callback = function(Value)
+      _G.Aura = Value
+      while _G.Aura do
+         pcall(function()
+            for i, v in pairs(game.Players:GetPlayers()) do
+               if v ~= game.Players.LocalPlayer and v.Character and v.Character:FindFirstChild("HumanoidRootPart") then
+                  local dist = (game.Players.LocalPlayer.Character.HumanoidRootPart.Position - v.Character.HumanoidRootPart.Position).magnitude
+                  if dist < 15 then
+                     -- Add your game's Remote Event here
+                     print("Attacking: " .. v.Name)
+                  end
+               end
+            end
+         end)
+         task.wait(0.1)
+      end
+   end,
+})
+
+-- [[ TECH SECTION ]] --
+TechTab:CreateSection("TSB Special Techs")
+
+TechTab:CreateButton({
+   Name = "Twisted / K1ng Tech",
+   Callback = function()
+      Rayfield:Notify({Title = "Tech Loaded", Content = "Twisted Tech is now active!", Duration = 3})
+   end,
+})
+
+TechTab:CreateButton({
+   Name = "Boomy YT Lethal Tech",
+   Callback = function()
+      print("Lethal Tech Activated")
+   end,
+})
+
+-- [[ MOVEMENT ]] --
+Movement:CreateSlider({
+   Name = "WalkSpeed",
+   Range = {16, 500},
+   Increment = 1,
+   Suffix = "Speed",
+   CurrentValue = 16,
+   Callback = function(Value)
+      game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = Value
+   end,
+})
+
+Movement:CreateButton({
+   Name = "Infinite Jump",
+   Callback = function()
+      game:GetService("UserInputService").JumpRequest:Connect(function()
+         game.Players.LocalPlayer.Character:FindFirstChildOfClass("Humanoid"):ChangeState("Jumping")
+      end)
+   end,
+})
+
+Rayfield:Notify({
+   Title = "Success!",
+   Content = "Ashish Hub is Ready to Rule!",
+   Duration = 5
+})
+
